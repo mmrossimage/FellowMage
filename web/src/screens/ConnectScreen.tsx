@@ -56,7 +56,10 @@ export function ConnectScreen() {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-3xl rounded-2xl border border-white/10 bg-ink-900/80 p-8 shadow-panel backdrop-blur"
       >
-        <h1 className="font-display text-4xl font-bold tracking-wide text-ember-300">FellowMage</h1>
+        <h1 className="flex items-center gap-3 font-display text-4xl font-bold tracking-wide text-ember-300">
+          <img src="/favicon.svg" alt="" className="h-12 w-12 drop-shadow-lg" />
+          FellowMage
+        </h1>
         <p className="mt-1 text-sm text-white/60">Um cliente moderno para servidores XMage.</p>
 
         <div className="mt-8 max-w-xs">

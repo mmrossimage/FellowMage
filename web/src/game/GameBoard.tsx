@@ -49,7 +49,10 @@ export function GameBoard() {
         {/* z-40: o backdrop-blur cria um contexto de empilhamento próprio; sem z, os menus do cabeçalho
             (Menu, Paradas) ficam atrás dos painéis do tabuleiro */}
         <header className="relative z-40 col-span-2 flex items-center justify-between gap-4 border-b border-white/5 bg-black/30 px-5 py-1.5 backdrop-blur">
-          <span className="hidden font-display text-lg font-bold tracking-wider text-ember-300 xl:inline">FellowMage</span>
+          <span className="hidden items-center gap-2 font-display text-lg font-bold tracking-wider text-ember-300 xl:flex">
+            <img src="/favicon.svg" alt="" className="h-6 w-6" />
+            FellowMage
+          </span>
           <PhaseTracker />
           <div className="flex gap-2">
             <VisibleHands />

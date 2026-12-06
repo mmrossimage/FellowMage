@@ -20,6 +20,9 @@ export type Card = {
   rules: string[];
   counters: Counter[];
   token: boolean;
+  /** tokens: nome da imagem ("Rat") e variante, como o cliente oficial usa para achar a imagem */
+  imageName?: string;
+  imageNumber?: number;
   faceDown: boolean;
   /** permanente com o verso para cima (cartas que transformam) */
   transformed?: boolean;
