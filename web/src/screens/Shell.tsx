@@ -27,9 +27,7 @@ export function Shell() {
   return (
     <div className="flex h-full">
       <nav className="flex w-20 shrink-0 flex-col items-center gap-1 border-r border-white/5 bg-black/30 py-4">
-        <div className="mb-4 font-display text-xl font-bold text-ember-300" title="FellowMage">
-          FM
-        </div>
+        <img src="/favicon.svg" alt="FellowMage" title="FellowMage" className="mb-4 h-11 w-11 drop-shadow-lg" />
         {NAV.map((n) => (
           <button
             key={n.view}
