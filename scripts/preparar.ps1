@@ -6,9 +6,9 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\dev-env.ps1"
 $host.UI.RawUI.WindowTitle = 'FellowMage - preparacao'
 
-# Revisao do XMage (magefree/mage) com a qual o gateway foi testado; versao 1.4.63 (release de 2026-10-31).
+# Revisao do XMage (magefree/mage) com a qual o gateway foi testado; versao 1.4.63 (release de 2026-11-17).
 $XmageRepo = 'https://github.com/magefree/mage.git'
-$XmageCommit = '79aec614fc29d0c3eebd10fff0d5c1b40852bd52'
+$XmageCommit = 'c5a5215fa086f487c793627446d5d27e81dfbc97'
 
 function Step($text) { Write-Host ''; Write-Host "==> $text" -ForegroundColor Cyan }
 function Check($what) { if ($LASTEXITCODE -ne 0) { throw "$what falhou (codigo $LASTEXITCODE)" } }
