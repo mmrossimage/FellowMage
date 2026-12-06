@@ -6,13 +6,24 @@ import type { Card } from './types';
 
 export type ImageSize = 'small' | 'normal' | 'large' | 'art_crop';
 
-export type ImageRef = Pick<Card, 'name'> & Partial<Pick<Card, 'set' | 'num' | 'faceDown' | 'sourceName' | 'transformed'>>;
+export type ImageRef = Pick<Card, 'name'> &
+  Partial<Pick<Card, 'set' | 'num' | 'faceDown' | 'sourceName' | 'transformed' | 'token' | 'imageName'>>;
 
 export function cardImageUrls(card: ImageRef, size: ImageSize = 'normal'): string[] {
   if (card.faceDown) return [];
   // carta transformada: o Scryfall devolve a frente por padrão, o verso só com face=back
   const face = card.transformed ? '&face=back' : '';
   const urls: string[] = [];
+  if (card.token) {
+    // o XMage manda o token com o set da coleção (ELD) e sem número de coleção; no Scryfall os tokens ficam
+    // no set "t" + código (teld) e com o nome sem " Token", como em ScryfallImageSupportTokens ("ELD/Rat" -> teld/6)
+    const name = card.imageName || card.name.replace(/ Token$/, '');
+    if (card.set) {
+      urls.push(`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}&set=t${encodeURIComponent(card.set.toLowerCase())}&format=image&version=${size}${face}`);
+    }
+    // token de outra coleção ou cópia de uma carta (o nome é o da carta copiada)
+    urls.push(`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}&format=image&version=${size}${face}`);
+  }
   if (card.set && card.num) {
     urls.push(`https://api.scryfall.com/cards/${encodeURIComponent(card.set.toLowerCase())}/${encodeURIComponent(card.num)}?format=image&version=${size}${face}`);
   }

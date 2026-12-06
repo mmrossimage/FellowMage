@@ -182,6 +182,13 @@ public final class ViewMapper {
         m.put("rules", c.getRules());
         m.put("counters", counters(c.getCounters()));
         m.put("token", c.isToken());
+        if (c.isToken()) {
+            // tokens não têm número de coleção: o cliente oficial acha a imagem por set + nome da imagem
+            // ("Rat", sem " Token") + número da variante (ImageCache.getKey, ScryfallImageSupportTokens.findTokenLink)
+            String image = c.getImageFileName() == null || c.getImageFileName().isEmpty() ? c.getName() : c.getImageFileName();
+            m.put("imageName", image.replace(" Token", ""));
+            m.put("imageNumber", c.getImageNumber());
+        }
         m.put("faceDown", c.isFaceDown());
         // permanente transformado: nome e regras já são do verso, mas set/número continuam os da carta
         // (o cliente oficial baixa a imagem do verso à parte, ver ScryfallImageSource.isSecondSide)
